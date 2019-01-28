@@ -1,0 +1,69 @@
+In order to adjust the thresholds for indicators in a particular deployment or application, operators can use the patch file capability of the registry.
+
+For the purposes of this document, we will use the following indicator document:
+```
+---
+apiVersion: v0
+
+product:
+  name: my-component
+  version: 1.2.3
+
+metadata:
+  deployment: my-service-deployment
+  source_id: my-metric-source
+
+indicators:
+- name: example_indicator
+  promql: test_query
+  thresholds:
+  - level: warning
+    gte: 50
+  - level: critical
+    gt: 100
+```
+
+To adjust the thresholds of the indicator in the example document, we need to create a patch file in a git repository specified in the registry configuration (see [Configuration and Patches](Configuration-and-Patches)). We will `remove` the `warning` threshold and `replace` the `critical` threshold value with 200.
+ 
+```
+---
+apiVersion: v1/patch
+
+match:
+  product:
+    name: my-component
+    version: 1.2.3
+  metadata:
+    deployment: my-service-deployment
+    source_id: my-metric-source
+
+operations:
+- op: remove
+  path: /indicators/name=example_indicator/thresholds/level=warning
+- op: replace
+  path: /indicators/name=example_indicator/thresholds/level=critical
+  value:
+    level: critical 
+    gt: 200
+```
+
+The finalized document will look like this:
+```
+---
+apiVersion: v0
+
+product:
+  name: my-component
+  version: 1.2.3
+
+metadata:
+  deployment: my-service-deployment
+  source_id: my-metric-source
+
+indicators:
+- name: example_indicator
+  promql: test_query
+  thresholds:
+  - level: critical
+    gt: 200
+```
