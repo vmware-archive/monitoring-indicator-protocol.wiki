@@ -98,9 +98,7 @@ We suggest using this tool in your bosh release pipeline and have it push to you
 It takes an [indicator definition file](https://github.com/cloudfoundry-incubator/indicators/wiki/indicators.yml) as a command-line argument and converts it into HTML documentation. Get the latest version from the [releases](https://github.com/cloudfoundry-incubator/indicators/releases) page on github.
 
 ```
-wget -O indicator-format https://github.com/cloudfoundry-incubator/indicators/releases/download/v0.3.0/indicator-format-macosx64-0.3.0
-chmod +x indicator-format
-./indicator-format --format bookbinder indicators.yml
+./indicator-format -format bookbinder -indicators indicators.yml -metadata deployment=cf-01234
 ```
 
 ## Verify your indicators
@@ -112,12 +110,10 @@ It takes an indicator file and configuration for connecting to a prometheus comp
 We suggest using this tool in your bosh release pipeline to make sure that you are emitting metrics correctly before cutting a final release.
 
 ```
-wget -O indicator-verification https://github.com/cloudfoundry-incubator/indicators/releases/download/v0.2.1/indicator-verification-macosx64-0.2.1
-chmod +x indicator-verification
-indicator-verification --indicators example.yml \
-    --metadata deployment=cf \
-    --authorization "bearer my-token" \
-    --query-endpoint https://log-cache.my-env.cf-app.com
+./indicator-verification -indicators example.yml \
+    -metadata deployment=cf \
+    -authorization "bearer my-token" \
+    -query-endpoint https://log-cache.my-env.cf-app.com
 ```
 
 The `-k` flag disables SSL verification (insecure).
