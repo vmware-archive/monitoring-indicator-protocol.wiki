@@ -95,7 +95,7 @@ The following format types are supported:
 
 We suggest using this tool in your bosh release pipeline and have it push to your docs repo. This ensures that monitoring documentation is in sync with your code.
 
-It takes an [indicator definition file](https://github.com/cloudfoundry-incubator/indicators/wiki/indicators.yml) as a command-line argument and converts it into HTML documentation. Get the latest version from the [releases](https://github.com/cloudfoundry-incubator/indicators/releases) page on github.
+It takes an [indicator definition file](wiki/indicators.yml) as a command-line argument and converts it into HTML documentation. Get the latest version from the [releases](releases) page on github.
 
 ```
 ./indicator-format -format bookbinder -indicators indicators.yml -metadata deployment=cf-01234
