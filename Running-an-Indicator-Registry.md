@@ -7,6 +7,7 @@ tools can use this information to draw graphs and trigger alerts on the indicato
 * `-tls-key-path` server TLS private key path
 * `-tls-pem-path` server TLS public cert pem path
 * `-tls-root-ca-pem` root CA Pem for self-signed certs.
+* `-config` takes a yaml document with [patch locations](Configuration-and-Patches)
 
 It exposes two HTTP endpoints:
 1. `POST /v1/register` It also takes an list of key/value pairs as URL-encoded query parameters. If these key/value pairs match an existing document, the posted document will overwrite the stored document.
