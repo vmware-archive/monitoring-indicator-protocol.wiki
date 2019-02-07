@@ -1,6 +1,6 @@
 In order to adjust the thresholds for indicators in a particular deployment or application, operators can use the patch file capability of the registry.
 
-For the purposes of this document, we will use the following indicator document:
+Let's use this indicator document for our example:
 ```
 ---
 apiVersion: v0
