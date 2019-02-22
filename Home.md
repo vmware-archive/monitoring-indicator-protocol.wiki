@@ -25,6 +25,14 @@ indicators:
     gte: 2000
   - level: warning
     gte: 1500
+  presentation:
+    chartType: step
+    currentValue: false
+    frequency: 1m
+    labels:
+    - job
+    - ip
+    - index
   documentation:
     title: HTTP Traffic
     description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
@@ -67,6 +75,11 @@ Defines a list things that are measured [in line with the SRE principles](Measur
     - **thresholds** \[array,required\]: Specifies the conditions for states defined by the `level` attribute.
       - **level** \[string,required\]: The state of the object under measurement if the threshold is met. `critical` and `warning` produce "Red critical" and "Yellow warning" in documentation.
       - one of **[gt,gte,eq,neq,lte,lt]** \[number,required\]: Condition for meeting this threshold based on the measurement value.
+    - **presentation** \[map,optional\]: Specification for display of this indicator.
+      - **chartType** \[string,optional\]: The type of chart to display. Valid options are `step` and `bar`.
+      - **currentValue** \[boolean,optional\]: Whether to display the latest value in place of a chart.
+      - **frequency** \[number,optional\]: Frequency of data emission???
+      - **labels** \[array,string,optional\]: A subset of labels returned from the PromQL query that are relevant in displaying this indicator.
     - **documentation** \[map,optional\]: A map of documentation attributes.
       common keys:
       - **title**: The human-readable title of the indicator.
