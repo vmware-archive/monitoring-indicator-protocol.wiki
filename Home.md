@@ -36,8 +36,8 @@ indicators:
   documentation:
     title: HTTP Traffic
     description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
-    recommended_response: If this indicator reaches a critical threshold, please scale up the number of instances.
-    threshold_note: These thresholds depend on many variables may need to be adjusted to suit your deployment environment.
+    recommendedResponse: If this indicator reaches a critical threshold, please scale up the number of instances.
+    thresholdNote: These thresholds depend on many variables may need to be adjusted to suit your deployment environment.
 
 layout:
   owner: The Product Team
@@ -84,8 +84,8 @@ Defines a list things that are measured [in line with the SRE principles](Measur
       common keys:
       - **title**: The human-readable title of the indicator.
       - **description**: A description of the indicator.
-      - **recommended_response**: What to do if this indicator is in an unhealthy state.
-      - **threshold_note**: A note that will appear next to thresholds in documentation. Commonly used for guidance on how to determine thresholds.
+      - **recommendedResponse**: What to do if this indicator is in an unhealthy state.
+      - **thresholdNote**: A note that will appear next to thresholds in documentation. Commonly used for guidance on how to determine thresholds.
 
 ### layout
 Defines the composition of dashboards and HTML documentation generated using the `indicator-format` command. See the [Healthwatch KPIs](http://docs.pivotal.io/pcf-healthwatch/monitoring.html) for an example.
