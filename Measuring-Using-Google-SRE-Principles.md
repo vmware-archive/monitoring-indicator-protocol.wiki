@@ -1,4 +1,4 @@
-This section is a starting point for what to measure for your product, and how you might define those measurement using promQL and the Indicator Protocol. We strongly recommend exploring [Google's Site Reliability Engineering Book](https://landing.google.com/sre/book/index.html); this page serves as a reference to some key takeaways from it.
+This section is a starting point for what to measure for your product, and how you might define those measurement using promQL and the Monitoring Indicator Protocol. We strongly recommend exploring [Google's Site Reliability Engineering Book](https://landing.google.com/sre/book/index.html); this page serves as a reference to some key takeaways from it.
 
 ## The Four Golden Signals
 [Monitoring distributed systems](https://landing.google.com/sre/book/chapters/monitoring-distributed-systems.html) provides an overview for how to think about metrics. [The Four Golden Signals](https://landing.google.com/sre/book/chapters/monitoring-distributed-systems.html#xref_monitoring_golden-signals) in particular is a good place to learn about what to measure first.
