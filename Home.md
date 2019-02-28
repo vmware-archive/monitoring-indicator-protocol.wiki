@@ -25,14 +25,6 @@ indicators:
     gte: 2000
   - level: warning
     gte: 1500
-  presentation:
-    chartType: step
-    currentValue: false
-    frequency: 1m
-    labels:
-    - job
-    - ip
-    - index
   documentation:
     title: HTTP Traffic
     description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
