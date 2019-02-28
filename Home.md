@@ -1,6 +1,6 @@
 # Getting Started
 
-The indicator protocol is an **observability as code** project which allows developers to define and expose performance, scaling, and service level indicators for monitoring and alerting. It encourages the practices of **Site Reliability Engineering** or **SRE** as defined in [Google's freely available SRE book](https://landing.google.com/sre/book/index.html). SRE is seeing wide adoption across the industry as a method of delivering features at the maximum sustainable velocity by using tools like agreed upon availability targets.
+The Monitoring Indicator Protocol is an **observability as code** project which allows developers to define and expose performance, scaling, and service level indicators for monitoring and alerting. It encourages the practices of **Site Reliability Engineering** or **SRE** as defined in [Google's freely available SRE book](https://landing.google.com/sre/book/index.html). SRE is seeing wide adoption across the industry as a method of delivering features at the maximum sustainable velocity by using tools like agreed upon availability targets.
 
 ## Indicator Format
 
@@ -53,7 +53,7 @@ layout:
 Now let's take a look at each field in detail.
 
 ### top-level attributes
-- **apiVersion** \[string, required\]: The indicator protocol version used in this document. 'v0' is the only currently supported version.
+- **apiVersion** \[string, required\]: The api version used in this document. 'v0' is the only currently supported version. 
 
 - **product** \[map, required\]: Information about the product
     - **name** \[string, required\]: The name of the product used to name dashboards, determine icons, etc. (e.g. rabbitmq, redis, mysql). Used along with metadata by the indicator-registry to ID and upsert this document.
