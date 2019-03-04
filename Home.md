@@ -63,7 +63,7 @@ Common metadata keys:
 Defines a list things that are measured [in line with the SRE principles](Measuring-Using-Google-SRE-Principles). The block has the following attributes: 
 - **indicators** \[array, required\]
     - **name** \[string,required\]: A unique name used for reference in the `documentation` block.
-    - **promql** \[string,optional\]: The Prometheus Query Language (PromQL) expression for producing the measurement value.
+    - **promql** \[string,required\]: The Prometheus Query Language (PromQL) expression for producing the measurement value.
     - **thresholds** \[array,required\]: Specifies the conditions for states defined by the `level` attribute.
       - **level** \[string,required\]: The state of the object under measurement if the threshold is met. `critical` and `warning` produce "Red critical" and "Yellow warning" in documentation.
       - one of **[gt,gte,eq,neq,lte,lt]** \[number,required\]: Condition for meeting this threshold based on the measurement value.
