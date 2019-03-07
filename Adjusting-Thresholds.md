@@ -27,7 +27,7 @@ To adjust the thresholds of the indicator in the example document, we need to cr
  
 ```
 ---
-apiVersion: v1/patch
+apiVersion: v0/patch
 
 match:
   product:
