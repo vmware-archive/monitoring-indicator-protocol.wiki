@@ -22,7 +22,7 @@ sources:
 The patch format uses [yaml-patch](https://github.com/krishicks/yaml-patch) to apply patches to the raw indicator documents as they are registered. 
 ```
 ---
-apiVersion: v1/patch
+apiVersion: v0/patch
 
 match:
   product:
@@ -40,7 +40,7 @@ operations:
 ```
 
 ### Attributes
-- **apiVersion** \[string, required\]: The indicator protocol version used in this document. 'v1/patch' is the only supported version.
+- **apiVersion** \[string, required\]: The indicator protocol version used in this document. 'v0/patch' is the only supported version.
 
 - **match** \[object, required\]
   - **product** \[object, optional\]
