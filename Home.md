@@ -61,10 +61,10 @@ Common metadata keys:
 
 ### indicators
 Defines a list things that are measured [in line with the SRE principles](Measuring-Using-Google-SRE-Principles). The block has the following attributes: 
-- **indicators** \[array, required\]
+- **indicators** \[array, optional\]
     - **name** \[string,required\]: A unique name used for reference in the `documentation` block.
     - **promql** \[string,required\]: The Prometheus Query Language (PromQL) expression for producing the measurement value.
-    - **thresholds** \[array,required\]: Specifies the conditions for states defined by the `level` attribute.
+    - **thresholds** \[array,optional\]: Specifies the conditions for states defined by the `level` attribute.
       - **level** \[string,required\]: The state of the object under measurement if the threshold is met. `critical` and `warning` produce "Red critical" and "Yellow warning" in documentation.
       - one of **[gt,gte,eq,neq,lte,lt]** \[number,required\]: Condition for meeting this threshold based on the measurement value.
     - **presentation** \[map,optional\]: Specification for display of this indicator.
@@ -82,10 +82,10 @@ Defines a list things that are measured [in line with the SRE principles](Measur
 ### layout
 Defines the composition of dashboards and HTML documentation generated using the `indicator-format` command. See the [Healthwatch KPIs](http://docs.pivotal.io/pcf-healthwatch/monitoring.html) for an example.
 - **layout** \[hash, optional\]
-  - **title** \[string,required\]: The top level page header. 
+  - **title** \[string,optional\]: The top level page header. 
   - **description**  \[markdown,optional\]: A formatted text block that appears under the table of contents. 
-  - **sections** \[array,required\]
-    - **title** \[string,required\]: The title of the section.
+  - **sections** \[array,optional\]
+    - **title** \[string,optional\]: The title of the section.
     - **description** \[markdown,optional\]: A formatted text block that appears under the title. 
     - **indicators** \[string array,optional\]: An array of indicator names.
 
@@ -100,7 +100,7 @@ The following format types are supported:
 
 We suggest using this tool in your bosh release pipeline and have it push to your docs repo. This ensures that monitoring documentation is in sync with your code.
 
-It takes an [indicator definition file](#indicator-format) as a command-line argument and converts it into HTML documentation. Get the latest version from the [releases](https://github.com/pivotal/indicator-protocol/releases) page on github.
+It takes an [indicator definition file](#indicator-format) as a command-line argument and converts it into HTML documentation. Get the latest version from the [releases](https://github.com/pivotal/monitoring-indicator-protocol/releases) page on github.
 
 ```
 ./indicator-format -format bookbinder \
