@@ -20,6 +20,9 @@ metadata:
 indicators:
 - name: http_traffic
   promql: rate(http_responses_total{deployment="$deployment",source_id="my-product-source"}[1m])
+  alert:
+    for: 5m
+    step: 1m
   thresholds:
   - level: critical
     gte: 2000
@@ -64,6 +67,9 @@ Defines a list things that are measured [in line with the SRE principles](Measur
 - **indicators** \[array, optional\]
     - **name** \[string,required\]: A unique name used for reference in the `documentation` block.
     - **promql** \[string,required\]: The Prometheus Query Language (PromQL) expression for producing the measurement value.
+    - **alert** \[map, optional\]: Specifies alerting configuration <sup>[1](#alert-footnote)</sup>
+      - **for** \[duration string, optional\] Length of time thresholds need to be breached before sending an alert (default "1m")
+      - **step** \[duration string, optional\] $step value used in alerting queries (default "1m")
     - **thresholds** \[array,optional\]: Specifies the conditions for states defined by the `level` attribute.
       - **level** \[string,required\]: The state of the object under measurement if the threshold is met. `critical` and `warning` produce "Red critical" and "Yellow warning" in documentation.
       - one of **[gt,gte,eq,neq,lte,lt]** \[number,required\]: Condition for meeting this threshold based on the measurement value.
@@ -88,6 +94,8 @@ Defines the composition of dashboards and HTML documentation generated using the
     - **title** \[string,optional\]: The title of the section.
     - **description** \[markdown,optional\]: A formatted text block that appears under the title. 
     - **indicators** \[string array,optional\]: An array of indicator names.
+
+<a name="alert-footnote">1</a>: See [$step and Alert Configuration](https://github.com/pivotal/monitoring-indicator-protocol/wiki/$step-and-alert-configuration) 
 
 ## Generate Docs
 
