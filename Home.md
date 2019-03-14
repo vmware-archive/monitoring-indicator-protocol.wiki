@@ -67,7 +67,7 @@ Defines a list things that are measured [in line with the SRE principles](Measur
 - **indicators** \[array, optional\]
     - **name** \[string,required\]: A unique name used for reference in the `documentation` block.
     - **promql** \[string,required\]: The Prometheus Query Language (PromQL) expression for producing the measurement value.
-    - **alert** \[map, optional\]: Specifies alerting configuration <sup>[1](#alert-footnote)</sup>
+    - **alert** \[map, optional\]: Specifies [alerting configuration](https://github.com/pivotal/monitoring-indicator-protocol/wiki/$step-and-alert-configuration)
       - **for** \[duration string, optional\] Length of time thresholds need to be breached before sending an alert (default "1m")
       - **step** \[duration string, optional\] $step value used in alerting queries (default "1m")
     - **thresholds** \[array,optional\]: Specifies the conditions for states defined by the `level` attribute.
@@ -94,8 +94,6 @@ Defines the composition of dashboards and HTML documentation generated using the
     - **title** \[string,optional\]: The title of the section.
     - **description** \[markdown,optional\]: A formatted text block that appears under the title. 
     - **indicators** \[string array,optional\]: An array of indicator names.
-
-<a name="alert-footnote">1</a>: See [$step and Alert Configuration](https://github.com/pivotal/monitoring-indicator-protocol/wiki/$step-and-alert-configuration) 
 
 ## Generate Docs
 
