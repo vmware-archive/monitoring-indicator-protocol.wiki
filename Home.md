@@ -57,7 +57,11 @@ Now let's take a look at each field in detail.
 ### metadata
 A key-value map of meta information. These fields can be referenced anywhere your indicator document as $var.
 
-Common metadata keys:
+**Reserved variable names**:
+Some variable names are reserved for specific uses and should not be used as metadata keys. This includes:
+- **step**: This is a special variable name used for parameterized range queries. See: [$step and Alert Configuration](%24step-and-Alert-Configuration).
+
+**Common metadata keys:**
 - **deployment**: The bosh deployment name.
 - **service_broker_guid**: A guid that identifies a service broker. Only service broker deployments should send this key.
 - **parent_service_broker_guid**: A guid that identifies the service broker which created this service instance. Only service instances should send this key. Allows monitoring tools to nest broker/instance dashboards.
