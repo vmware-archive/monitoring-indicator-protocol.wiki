@@ -57,7 +57,8 @@ Now let's take a look at each field in detail.
 ### metadata
 A key-value map of meta information. These fields can be referenced anywhere your indicator document as $var.
 
-**Reserved variable names**:
+**Reserved variable names**:  
+
 Some variable names are reserved for specific uses and should not be used as metadata keys. This includes:
 - **step**: This is a special variable name used for parameterized range queries. See: [$step and Alert Configuration](%24step-and-Alert-Configuration).
 
