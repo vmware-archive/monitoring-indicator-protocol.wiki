@@ -14,7 +14,7 @@ It exposes two HTTP endpoints:
 1. `GET /v1/indicator-documents` This returns the list of all currently registered indicator documents as a json array.
 
 ```
-go install github.com/pivotal/indicator-protocol/cmd/registry
+go install github.com/pivotal/monitoring-indicator-protocol/cmd/registry
 registry --port 8080 \
     -tls-key-path server.key \
     -tls-pem-path server.pem \
