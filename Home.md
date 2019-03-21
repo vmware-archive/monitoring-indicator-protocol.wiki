@@ -72,12 +72,12 @@ Defines a list things that are measured [in line with the SRE principles](Measur
 - **indicators** \[array, optional\]
     - **name** \[string,required\]: A unique name used for reference in the `documentation` block.
     - **promql** \[string,required\]: The Prometheus Query Language (PromQL) expression for producing the measurement value.
-    - **alert** \[map, optional\]: Specifies [alerting configuration](https://github.com/pivotal/monitoring-indicator-protocol/wiki/$step-and-alert-configuration)
-      - **for** \[duration string, optional\] Length of time thresholds need to be breached before sending an alert (default "1m")
-      - **step** \[duration string, optional\] $step value used in alerting queries (default "1m")
     - **thresholds** \[array,optional\]: Specifies the conditions for states defined by the `level` attribute.
       - **level** \[string,required\]: The state of the object under measurement if the threshold is met. `critical` and `warning` produce "Red critical" and "Yellow warning" in documentation.
       - one of **[gt,gte,eq,neq,lte,lt]** \[number,required\]: Condition for meeting this threshold based on the measurement value.
+    - **alert** \[map, optional\]: Specifies [alerting configuration](https://github.com/pivotal/monitoring-indicator-protocol/wiki/$step-and-alert-configuration)
+      - **for** \[duration string, optional\] Length of time thresholds need to be breached before sending an alert (default "1m")
+      - **step** \[duration string, optional\] $step value used in alerting queries (default "1m")
     - **presentation** \[map,optional\]: Specification for display of this indicator.
       - **chartType** \[string,optional\]: The type of chart to display. Valid options are `step` and `bar` (default `step`).
       - **currentValue** \[boolean,optional\]: Whether to display the latest value in place of a chart (default false).
