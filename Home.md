@@ -20,9 +20,6 @@ metadata:
 indicators:
 - name: http_traffic
   promql: rate(http_responses_total{deployment="$deployment",source_id="my-product-source"}[1m])
-  alert:
-    for: 5m
-    step: 1m
   thresholds:
   - level: critical
     gte: 2000
@@ -31,8 +28,6 @@ indicators:
   documentation:
     title: HTTP Traffic
     description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
-    recommendedResponse: If this indicator reaches a critical threshold, please scale up the number of instances.
-    thresholdNote: These thresholds depend on many variables may need to be adjusted to suit your deployment environment.
 
 layout:
   owner: The Product Team
