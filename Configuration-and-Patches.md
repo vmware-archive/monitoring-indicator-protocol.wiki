@@ -19,7 +19,7 @@ sources:
   - **glob** \[string, optional\]: Glob match to find a file or files in the repository. The default value is `*.y*ml`.
 
 ## Patch Format
-The patch format uses [go-patch](https://github.com/cppforlife/go-patch) to apply patches to the raw indicator documents as they are registered. 
+The patch format uses [go-patch](https://github.com/cppforlife/go-patch) to apply patches to the raw indicator documents as they are registered.
 ```
 ---
 apiVersion: v0/patch
@@ -46,7 +46,10 @@ operations:
     - **version** \[string, optional\]: The product version to match.
   - **metadata** \[map, optional\]: A key-value map of metadata to match against document metadata.
 
-- **operations** \[array, required\]: An operation matching the spec in [go-patch](https://github.com/cppforlife/go-patch).
-  - **type** \[string, required\]: operation type: replace, remove, test
+- **operations** \[array, required\]: An operation matching the spec in [go-patch](https://github.com/cppforlife/go-patch), with the exception of `test` which is not supported.
+  - **type** \[string, required\]: operation type: replace, remove
   - **path** \[string, required\]: path
-  - **value** \[object, optional\]: This is required for `replace` or `test`, and must not be provided for `remove`. A yaml object.
+  - **value** \[object, optional\]: A yaml object to replace the element at the specified path (required for `replace`, and must not be provided for `remove`)
+
+### Error handling
+When a patch operation fails, a message is logged via the indicator registry, and the rest of successful patch operations are applied.
