@@ -19,7 +19,7 @@ sources:
   - **glob** \[string, optional\]: Glob match to find a file or files in the repository. The default value is `*.y*ml`.
 
 ## Patch Format
-The patch format uses [go-patch](https://github.com/cppforlife/go-patch) to apply patches to the raw indicator documents as they are registered.
+The patch format uses [go-patch](https://github.com/cppforlife/go-patch) to apply patches to the raw indicator documents as they are registered. See BOSH's [ops files documentation](https://bosh.io/docs/cli-ops-files/#ops) for some good examples.
 ```
 ---
 apiVersion: v0/patch
