@@ -31,7 +31,7 @@ indicators:
     gte: 50
   alert:
     for: 5m
-    step: 10s
+    step: 2m
 ```
 The following Prometheus alerting rule will be generated:
 ```
@@ -40,7 +40,7 @@ groups:
 - name: my-component
   rules:
   - alert: doc_performance_indicator
-    expr: avg_over_time(demo_latency[10s]) >= 50
+    expr: avg_over_time(demo_latency[2m]) >= 50
     for: 5m
     labels:
       product: my-component
