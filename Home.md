@@ -78,6 +78,7 @@ Defines a list things that are measured [in line with the SRE principles](Measur
       - **currentValue** \[boolean,optional\]: Whether to display the latest value in place of a chart (default false).
       - **frequency** \[number,optional\]: Frequency (in seconds) of data emission, i.e. the minimum charting interval (default 0).
       - **labels** \[array,string,optional\]: A subset of labels returned from the PromQL query that are relevant in displaying this indicator (default empty).
+      - **units** \[string,optional\]: The type of data that the promql returns (e.g. "bytes", "percentage", "seconds". default "").
     - **documentation** \[map,optional\]: A map of documentation attributes.
       common keys:
       - **title**: The human-readable title of the indicator.
