@@ -17,7 +17,7 @@
   - level: critical
     gte: 2000
   - level: warning
-    gte: 1500
+    gt: 1500
   ```
 
   - **level** \[string,required\]: The state of the object under measurement if the threshold is met. `critical` and `warning` produce "Red critical" and "Yellow warning" in documentation.
