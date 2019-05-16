@@ -8,7 +8,7 @@ prometheus-alerts: prometheus alerting rules
 
 We suggest using this tool in your bosh release pipeline and have it push to your docs repo. This ensures that monitoring documentation is in sync with your code.
 
-It takes an indicator definition file as a command-line argument and converts it into HTML documentation. Get the latest version from the [releases](https://github.com/pivotal/monitoring-indicator-protocol/releases) page on github.
+It takes an indicator definition file as a command-line argument and converts it into the desired format. Get the latest version from the [releases](https://github.com/pivotal/monitoring-indicator-protocol/releases) page on github.
 
 ```bash
 ./indicator-format -format bookbinder \
