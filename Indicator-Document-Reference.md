@@ -32,7 +32,7 @@ Now let's take a look at each field in detail.
     - **service_broker_guid**: A guid that identifies a service broker. Only service broker deployments should send this key.
     - **parent_service_broker_guid**: A guid that identifies the service broker which created this service instance. Only service instances should send this key. Allows monitoring tools to nest broker/instance dashboards.
 
-- **indicators** \[array, optional\]: Defines a list things that are measured [in line with the SRE principles](Measuring-Using-Google-SRE-Principles). See (Indicator Reference)[Indicator-Reference] for details: 
+- **indicators** \[array, optional\]: Defines a list things that are measured [in line with the SRE principles](Measuring-Using-Google-SRE-Principles). See [Indicator Reference](Indicator-Reference) for details: 
 
   ```yaml
   indicators:
