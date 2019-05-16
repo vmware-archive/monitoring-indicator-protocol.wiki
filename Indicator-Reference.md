@@ -10,7 +10,7 @@
   promql: rate(http_responses_total{deployment="$deployment",source_id="my-product-source"}[1m])
   ```
 
-- **thresholds** \[array,optional\]: Specifies the conditions for states defined by the `level` attribute.
+- **thresholds** \[array,optional\]: Specifies the alerting thresholds for the indicator.
 
   ```yaml
   thresholds:
@@ -20,7 +20,7 @@
     gt: 1500
   ```
 
-  - **level** \[string,required\]: The state of the object under measurement if the threshold is met. `critical` and `warning` produce "Red critical" and "Yellow warning" in documentation.
+  - **level** \[string,required\]: Severity level, `critical` and `warning` produce "Red critical" and "Yellow warning" in documentation. Also impacts Indicator Status.
   - one of **[gt,gte,eq,neq,lte,lt]** \[number,required\]: Condition for meeting this threshold based on the measurement value.
 - **serviceLevel** \[map, optional\]: Specifies whether this indicator is a [service level indicator](https://landing.google.com/sre/sre-book/chapters/service-level-objectives)
   - **objective** \[number\]: Service level objective (e.g. 99.99)
