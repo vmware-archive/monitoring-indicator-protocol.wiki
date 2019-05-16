@@ -10,6 +10,8 @@
   promql: rate(http_responses_total{deployment="$deployment",source_id="my-product-source"}[1m])
   ```
 
+  - *note*: [$step](https://github.com/pivotal/monitoring-indicator-protocol/wiki/$step-and-alert-configuration) can be inserted into the promql range selector, like so: `promql: rate(http_responses_error[$step])`
+
 - **thresholds** \[array,optional\]: Specifies the alerting thresholds for the indicator.
 
   ```yaml
@@ -21,10 +23,24 @@
   ```
 
   - **level** \[string,required\]: Severity level, `critical` and `warning` produce "Red critical" and "Yellow warning" in documentation. Also impacts Indicator Status.
-  - one of **[gt,gte,eq,neq,lte,lt]** \[number,required\]: Condition for meeting this threshold based on the measurement value.
-- **serviceLevel** \[map, optional\]: Specifies whether this indicator is a [service level indicator](https://landing.google.com/sre/sre-book/chapters/service-level-objectives)
+  - one of **[gt,gte,eq,neq,lte,lt]** \[number,required\]: Condition for meeting this threshold.
+- **serviceLevel** \[map, optional\]: Specifies whether this indicator is a [service level indicator](https://landing.google.com/sre/sre-book/chapters/service-level-objectives).
+
+  ```yaml
+serviceLevel:
+  objective: 99.5
+  ```
+
   - **objective** \[number\]: Service level objective (e.g. 99.99)
+  - *note*: `serviceLevel: null` means that the indicator is not an SLI.
 - **alert** \[map, optional\]: Specifies [alerting configuration](https://github.com/pivotal/monitoring-indicator-protocol/wiki/$step-and-alert-configuration)
+
+  ```yaml
+  alert:
+    for: 5m
+    step: 2m
+  ```
+
   - **for** \[duration string, optional\] Length of time thresholds need to be breached before sending an alert (default "1m")
   - **step** \[duration string, optional\] $step value used in alerting queries (default "1m")
 - **presentation** \[map,optional\]: Specification for display of this indicator.
