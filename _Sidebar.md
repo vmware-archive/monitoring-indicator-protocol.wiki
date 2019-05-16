@@ -2,7 +2,9 @@
 
 ### Developer Guide
 - [Determine what to Measure](Measuring-Using-Google-SRE-Principles)
+- [Distributing Indicator Definitions](Distributing-Indicator-Definitions)
 - [$step and Alert Configuration]($step-and-Alert-Configuration)
+- [Verifying Your Indicators](Indicator-Verification)
 
 ### Operator Guide
 - [Running an Indicator Registry](Running-an-Indicator-Registry)
