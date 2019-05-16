@@ -4,8 +4,9 @@ It takes an indicator file and configuration for connecting to a prometheus comp
 
 We suggest using this tool in your bosh release pipeline to make sure that you are emitting metrics correctly before cutting a final release.
 
+```bash
 ./indicator-verification -indicators example.yml \
     -metadata deployment=cf \
     -authorization "bearer my-token" \
     -query-endpoint https://log-cache.my-env.cf-app.com
-The -k flag disables SSL verification (insecure).
+```
