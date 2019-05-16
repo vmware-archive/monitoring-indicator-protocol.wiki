@@ -32,7 +32,7 @@ Now let's take a look at each field in detail.
     - **service_broker_guid**: A guid that identifies a service broker. Only service broker deployments should send this key.
     - **parent_service_broker_guid**: A guid that identifies the service broker which created this service instance. Only service instances should send this key. Allows monitoring tools to nest broker/instance dashboards.
 
-- **indicators\[array, optional\]**: Defines a list things that are measured [in line with the SRE principles](Measuring-Using-Google-SRE-Principles). See (Indicator Reference)[Indicator-Reference] for details: 
+- **indicators** \[array, optional\]: Defines a list things that are measured [in line with the SRE principles](Measuring-Using-Google-SRE-Principles). See (Indicator Reference)[Indicator-Reference] for details: 
 
   ```yaml
   indicators:
@@ -48,9 +48,20 @@ Now let's take a look at each field in detail.
       description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
   ```
 
-### layout
-Defines the composition of dashboards and HTML documentation generated using the `indicator-format` command. See the [Healthwatch KPIs](http://docs.pivotal.io/pcf-healthwatch/monitoring.html) for an example.
-- **layout** \[hash, optional\]
+- **layout** \[map, optional\]
+
+  ```yaml
+  layout:
+  owner: The Product Team
+  title: Monitoring the Product
+  description: This topic explains how to monitor the health of The Product.
+  sections:
+  - title: Service Level Indicators
+    description: Service Level Indicators monitor that key features of The Product
+    indicators:
+    - http_traffic
+  ```
+
   - **title** \[string,optional\]: The top level page header. 
   - **description**  \[markdown,optional\]: A formatted text block that appears under the table of contents. 
   - **sections** \[array,optional\]
