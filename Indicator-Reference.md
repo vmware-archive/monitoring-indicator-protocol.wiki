@@ -32,7 +32,7 @@
   ```
 
   - **objective** \[number\]: Service level objective (e.g. 99.99)
-  - *note*: `serviceLevel: null` means that the indicator is not an SLI.
+  - *note*: `serviceLevel: null` or the absence of the key means that the indicator is not an SLI.
 - **alert** \[map, optional\]: Specifies [alerting configuration](https://github.com/pivotal/monitoring-indicator-protocol/wiki/$step-and-alert-configuration)
 
   ```yaml
@@ -44,6 +44,16 @@
   - **for** \[duration string, optional\] Length of time thresholds need to be breached before sending an alert (default "1m")
   - **step** \[duration string, optional\] $step value used in alerting queries (default "1m")
 - **presentation** \[map,optional\]: Specification for display of this indicator.
+
+  ```yaml
+  presentation:
+    chartType: status
+    currentValue: false
+    frequency: 300
+    labels: [source_id, deployment]
+    units: seconds
+  ```
+
   - **chartType** \[string,optional\]: The type of chart to display. Valid options are `step` and `bar` (default `step`).
   - **currentValue** \[boolean,optional\]: Whether to display the latest value in place of a chart (default false).
   - **frequency** \[number,optional\]: Frequency (in seconds) of data emission, i.e. the minimum charting interval (default 0).
