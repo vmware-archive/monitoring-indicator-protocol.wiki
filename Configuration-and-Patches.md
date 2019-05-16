@@ -18,10 +18,10 @@ A configuration file can be provided to the registry with information about wher
   - **type** \[string, required\]: Source type, only `git` is supported. 
   - **repository** \[string, required\]: The full path to the git repo. If using token authentication, it _must_ be over HTTPS.
   - **token** \[string, optional\]: An access token for authenticated repositories. On GitHub, it is called a "Personal Access Token."
-  - **key** \[string, optional\]: Private key to clone repositories over SSH.
+  - **private_key** \[string, optional\]: Private key to clone repositories over SSH.
 
     ```yaml
-    private_key: | # This can be provided for private repositories to be cloned through SSH
+    private_key: |
         -----BEGIN EXAMPLE OPENSSH PRIVATE KEY-----
         b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAACFwAAAAdzc2gtcn
         NhAAAAAwEAAQAAAgEAzeTciXzDYaJkbjpsK67owTbfkthHrVBi1f813xjRzYNWeoUw3BDO
