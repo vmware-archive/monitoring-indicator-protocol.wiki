@@ -7,14 +7,15 @@ Now let's take a look at each field in detail.
   ```
 
 - **product** \[map, required\]: Information about the product
-    - **name** \[string, required\]: The name of the product used to name dashboards, determine icons, etc. (e.g. rabbitmq, redis, mysql). Used along with metadata by the indicator-registry to ID and upsert this document.
-    - **version** \[string, required\]: The product's version. Used by monitoring tools so Operators know which version they are dealing with.
 
   ```yaml
   product:
     name: The Product
     version: 0.0.1
   ```
+
+    - **name** \[string, required\]: The name of the product used to name dashboards, determine icons, etc. (e.g. rabbitmq, redis, mysql). Used along with metadata by the indicator-registry to ID and upsert this document.
+    - **version** \[string, required\]: The product's version. Used by monitoring tools so Operators know which version they are dealing with.
 
 - **metadata** \[map, optional\]: A key-value map of meta information. These fields can be referenced anywhere your indicator document as $var.
 
