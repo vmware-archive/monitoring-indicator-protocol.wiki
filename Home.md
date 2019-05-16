@@ -28,14 +28,6 @@ indicators:
   documentation:
     title: HTTP Traffic
     description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
-
-layout:
-  owner: The Product Team
-  title: Monitoring the Product
-  description: This topic explains how to monitor the health of The Product.
-  sections:
-  - title: Service Level Indicators
-    description: Service Level Indicators monitor that key features of The Product
-    indicators:
-    - http_traffic
 ```
+
+More details about the indicator format can be found in the [reference documentation](Indicator-Document-Reference).
