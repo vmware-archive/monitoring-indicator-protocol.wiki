@@ -6,6 +6,7 @@
 - [Generating Docs, Prometheus Alerts, and Grafana Dashboards](Indicator-Format)
 - [$step and Alert Configuration]($step-and-Alert-Configuration)
 - [Verifying Your Indicators](Indicator-Verification)
+- [Indicator Document Reference](Indicator-Document-Reference)
 
 ### Operator Guide
 - [Running an Indicator Registry](Running-an-Indicator-Registry)
