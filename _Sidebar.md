@@ -3,6 +3,7 @@
 ### Developer Guide
 - [Determine what to Measure](Measuring-Using-Google-SRE-Principles)
 - [Distributing Indicator Definitions](Distributing-Indicator-Definitions)
+- [Generating Docs, Prometheus Alerts, and Grafana Dashboards](Indicator-Format)
 - [$step and Alert Configuration]($step-and-Alert-Configuration)
 - [Verifying Your Indicators](Indicator-Verification)
 
