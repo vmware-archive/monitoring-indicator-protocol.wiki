@@ -2,9 +2,9 @@ The indicator-format command is useful for transforming an indicator document in
 
 The following format types are supported:
 
-bookbinder: HTML documentation on how to monitor your product
-grafana: Grafana JSON dashboard
-prometheus-alerts: prometheus alerting rules
+* bookbinder: HTML documentation on how to monitor your product
+* grafana: Grafana JSON dashboard
+* prometheus-alerts: prometheus alerting rules
 
 We suggest using this tool in your bosh release pipeline and have it push to your docs repo. This ensures that monitoring documentation is in sync with your code.
 
