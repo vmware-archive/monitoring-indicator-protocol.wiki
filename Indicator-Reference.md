@@ -27,8 +27,8 @@
 - **serviceLevel** \[map, optional\]: Specifies whether this indicator is a [service level indicator](https://landing.google.com/sre/sre-book/chapters/service-level-objectives).
 
   ```yaml
-serviceLevel:
-  objective: 99.5
+  serviceLevel:
+    objective: 99.5
   ```
 
   - **objective** \[number\]: Service level objective (e.g. 99.99)
