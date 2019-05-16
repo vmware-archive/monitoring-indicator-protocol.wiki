@@ -10,6 +10,8 @@ We suggest using this tool in your bosh release pipeline and have it push to you
 
 It takes an indicator definition file as a command-line argument and converts it into HTML documentation. Get the latest version from the releases page on github.
 
+```bash
 ./indicator-format -format bookbinder \
     -indicators indicators.yml \
     -metadata deployment=cf-01234
+```
