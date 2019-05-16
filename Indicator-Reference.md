@@ -59,7 +59,15 @@
   - **frequency** \[number,optional\]: Frequency (in seconds) of data emission, i.e. the minimum charting interval (default 0).
   - **labels** \[array,string,optional\]: A subset of labels returned from the PromQL query that are relevant in displaying this indicator (default empty).
   - **units** \[string,optional\]: The type of data that the promql returns (e.g. "bytes", "percentage", "seconds". default "").
-- **documentation** \[map,optional\]: A map of documentation attributes.
+- **documentation** \[map,optional\]: A freeform map of documentation attributes.
+
+  ```yaml
+  documentation:
+    title: HTTP Traffic
+    description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
+    recommendedResponse: Panic! Run around in circles waving your hands.
+  ```
+
   - *common keys*:
     - **title**: The human-readable title of the indicator.
     - **description**: A description of the indicator.
