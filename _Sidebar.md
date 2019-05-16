@@ -13,4 +13,4 @@
 - [Running an Indicator Registry](Running-an-Indicator-Registry)
 - [Running Grafana & Prometheus Controllers](Running-Grafana-&-Prometheus-Controller)
 - [Configuration and Patches](Configuration-and-Patches)
-- [Adjusting Thresholds](Adjusting-thresholds)
+  - [Adjusting Thresholds](Adjusting-thresholds)
