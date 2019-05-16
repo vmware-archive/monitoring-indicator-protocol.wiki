@@ -1,6 +1,26 @@
   - **name** \[string,required\]: A unique name used for reference in the `documentation` block.
+
+  ```yaml
+  name: http_traffic
+  ```
+
   - **promql** \[string,required\]: The Prometheus Query Language (PromQL) expression for producing the measurement value.
+
+  ```yaml
+  promql: rate(http_responses_total{deployment="$deployment",source_id="my-product-source"}[1m])
+  ```
+
   - **thresholds** \[array,optional\]: Specifies the conditions for states defined by the `level` attribute.
+
+  ```yaml
+  thresholds:
+  - level: critical
+    gte: 2000
+  - level: warning
+    gte: 1500
+  ```
+
+
     - **level** \[string,required\]: The state of the object under measurement if the threshold is met. `critical` and `warning` produce "Red critical" and "Yellow warning" in documentation.
     - one of **[gt,gte,eq,neq,lte,lt]** \[number,required\]: Condition for meeting this threshold based on the measurement value.
   - **serviceLevel** \[map, optional\]: Specifies whether this indicator is a [service level indicator](https://landing.google.com/sre/sre-book/chapters/service-level-objectives)
