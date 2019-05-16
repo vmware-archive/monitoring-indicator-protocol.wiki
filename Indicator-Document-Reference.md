@@ -49,7 +49,7 @@ Now let's take a look at each field in detail.
       description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
   ```
 
-- **layout** \[map, optional\]
+- **layout** \[map, optional\]: A default layout will be generated that includes all indicators if one is not provided.
 
   ```yaml
   layout:
