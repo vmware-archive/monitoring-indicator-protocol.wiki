@@ -54,7 +54,7 @@
     units: seconds
   ```
 
-  - **chartType** \[string,optional\]: The type of chart to display. Valid options are `step` and `bar` (default `step`).
+  - **chartType** \[string,optional\]: The type of chart to display. Valid options are `step`, `bar`, `status` and `quota` (default `step`).
   - **currentValue** \[boolean,optional\]: Whether to display the latest value in place of a chart (default false).
   - **frequency** \[number,optional\]: Frequency (in seconds) of data emission, i.e. the minimum charting interval (default 0).
   - **labels** \[array,string,optional\]: A subset of labels returned from the PromQL query that are relevant in displaying this indicator (default empty).
