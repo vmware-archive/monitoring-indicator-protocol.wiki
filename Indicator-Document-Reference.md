@@ -53,14 +53,14 @@ Now let's take a look at each field in detail.
 
   ```yaml
   layout:
-  owner: The Product Team
-  title: Monitoring the Product
-  description: This topic explains how to monitor the health of The Product.
-  sections:
-  - title: Service Level Indicators
-    description: Service Level Indicators monitor that key features of The Product
-    indicators:
-    - http_traffic
+    owner: The Product Team
+    title: Monitoring the Product
+    description: This topic explains how to monitor the health of The Product.
+    sections:
+    - title: Service Level Indicators
+      description: Service Level Indicators monitor that key features of The Product
+      indicators:
+      - http_traffic
   ```
 
   - **title** \[string,optional\]: The top level page header. 
