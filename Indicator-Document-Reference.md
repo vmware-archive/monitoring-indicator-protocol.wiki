@@ -17,7 +17,7 @@ Now let's take a look at each field in detail.
     - **name** \[string, required\]: The name of the product used to name dashboards, determine icons, etc. (e.g. rabbitmq, redis, mysql). Used along with metadata by the indicator-registry to ID and upsert this document.
     - **version** \[string, required\]: The product's version. Used by monitoring tools so Operators know which version they are dealing with.
 
-- **metadata** \[map, optional\]: A key-value map of meta information. These fields can be referenced anywhere your indicator document as $var.
+- **metadata** \[map, optional\]: A key-value map of meta information. These fields can be referenced in the `promql` field as $var.
 
   ```yaml
   metadata:
