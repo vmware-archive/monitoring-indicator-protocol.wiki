@@ -16,7 +16,7 @@ product:
   version: 0.1476.0
 ```
 
-1. In order to add a chart we need to see what metrics are available.
+2. In order to add a chart we need to see what metrics are available.
   Target a cf environment to test against and use `cf log-stream rep` to see what's being emitted by Diego's `rep` component.
   Here's an example of a result:
 
@@ -43,7 +43,7 @@ product:
     
 We can see that Diego emits some information about the amount of memory available to run tasks.
  
-1. We can add a chart for the available memory by adding an indicator.
+3. We can add a chart for the available memory by adding an indicator.
  
 ```yaml
 ---
