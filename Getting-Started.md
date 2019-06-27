@@ -1,3 +1,6 @@
+## Setting up local environment
+We're going to see how indicator documents can be used to generate Grafana dashboards. Assuming you have a local Grafana instance, we will first need to install and run an indicator registry, agent, and a Grafana controller.
+
 ## Adding a simple indicator
 
 To get a dashboard up and running we'll need to build a simple indicator document.
