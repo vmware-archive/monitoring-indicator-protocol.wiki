@@ -2,6 +2,8 @@
 
 The Monitoring Indicator Protocol is an **observability as code** project which allows developers to define and expose performance, scaling, and service level indicators for monitoring and alerting. It encourages the practices of **Site Reliability Engineering** or **SRE** as defined in [Google's freely available SRE book](https://landing.google.com/sre/book/index.html). SRE is seeing wide adoption across the industry as a method of delivering features at the maximum sustainable velocity by using tools like agreed upon availability targets.
 
+**NOTE: it is important that you do not include any sensitive information (passwords, for example) in your indicator documents.** Our product does not treat these documents as sensitive information.
+
 ## Indicator Format
 
 All of the packages in this repository consume a YAML formatted file. This file should live next the to code and describes how the product should be observed. Before breaking down each field, let's look at a simple example:
