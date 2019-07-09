@@ -17,7 +17,7 @@ When generating Prometheus alerting rules, Indicator Protocol will use the `aler
 Given the following indicator document:
 ```
 ---
-apiVersion: v0
+apiVersion: v1alpha1
 
 product:
   name: my-component
