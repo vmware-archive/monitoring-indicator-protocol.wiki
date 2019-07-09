@@ -13,9 +13,11 @@ Indicators have a unique name, a PromQL query, and thresholds for measuring stat
   promql: rate(http_responses_total[1m])
   thresholds:
   - level: critical
-    gte: 2000
+    operator: gte
+    value: 2000
   - level: warning
-    gte: 1500
+    operator: gte
+    value: 1500
   documentation:
     description: Requests per second, per instance. This application starts to degrade in performance around 2000
 ```
@@ -27,9 +29,11 @@ Indicators have a unique name, a PromQL query, and thresholds for measuring stat
   promql: avg_over_time(cpu[2m])
   thresholds:
   - level: critical
-    gte: 94
+    operator: gte
+    value: 94
   - level: warning
-    gte: 88
+    operator: gte
+    value: 88
   documentation:
     description: High CPU usage tells us that this service is saturated.
 ```
@@ -48,7 +52,8 @@ Building on KPIs from above, SLIs can be tied to an object and signal that up-ti
   promql: sum(rate(http_request_duration_seconds_bucket{le="0.3"}[1m])) / sum(rate(http_request_duration_seconds_count[1m]))
   thresholds:
   - level: critical
-    lt: 0.95 # defined by component developer, can be overridden by operator
+    operator: lt
+    value: 0.95 # defined by component developer, can be overridden by operator
   documentation:
     description: Service level is in adherence if 95% of requests complete within 300ms.
 ```
@@ -60,7 +65,8 @@ Building on KPIs from above, SLIs can be tied to an object and signal that up-ti
   promql: sum(rate(http_responses_total{code="500"}[1m])) / sum(rate(http_responses_total[1m]))
   thresholds:
   - level: critical
-    gte: 0.001
+    operator: gte
+    value: 0.001
   documentation:
     description: Service level is in adherence if less than 0.1% of requests result in a 500 http status.
 ```
