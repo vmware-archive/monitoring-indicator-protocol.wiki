@@ -10,7 +10,7 @@ All of the packages in this repository consume a YAML formatted file. This file 
 
 ```
 ---
-apiVersion: v0
+apiVersion: v1alpha1
 
 product:
   name: The Product
@@ -24,9 +24,11 @@ indicators:
   promql: rate(http_responses_total{deployment="$deployment",source_id="my-product-source"}[1m])
   thresholds:
   - level: critical
-    gte: 2000
+    operator: gte
+    value: 2000
   - level: warning
-    gte: 1500
+    operator: gte
+    value: 1500
   documentation:
     title: HTTP Traffic
     description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
