@@ -28,7 +28,8 @@ indicators:
   promql: avg_over_time(demo_latency[$step])
   thresholds:
   - level: warning
-    gte: 50
+    operator: gte
+    value: 50
   alert:
     for: 5m
     step: 2m
