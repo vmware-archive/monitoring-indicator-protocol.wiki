@@ -1,9 +1,9 @@
 Now let's take a look at each field in detail.
 
-- **apiVersion** \[string, required\]: The api version used in this document. 'v0' is the only currently supported version.
+- **apiVersion** \[string, required\]: The api version used in this document. 'v1alpha1' and 'v0' are the only currently supported versions.
   
   ```yaml
-  apiVersion: v0
+  apiVersion: v1alpha1
   ```
 
 - **product** \[map, required\]: Information about the product
