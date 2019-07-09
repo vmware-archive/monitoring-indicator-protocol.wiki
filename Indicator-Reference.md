@@ -14,6 +14,17 @@
 
 - **thresholds** \[array,optional\]: Specifies the alerting thresholds for the indicator.
 
+  apiVersion: v1alpha1
+  ```yaml
+  thresholds:
+  - level: critical
+    operator: gte
+    value: 2000
+  - level: warning
+    operator: gt
+    value: 1500
+  ```
+  apiVersion: v0
   ```yaml
   thresholds:
   - level: critical
@@ -23,7 +34,9 @@
   ```
 
   - **level** \[string,required\]: Severity level, `critical` and `warning` produce "Red critical" and "Yellow warning" in documentation. Also impacts Indicator Status.
-  - one of **[gt,gte,eq,neq,lte,lt]** \[number,required\]: Condition for meeting this threshold.
+  - [apiVersion v1alpha1] **operator** \[string,required\]: one of [gt,gte,eq,neq,lte,lt]
+  - [apiVersion v1alpha1] **value** \[number,required\]: Condition for meeting this threshold
+  - [apiVersion v0] one of **[gt,gte,eq,neq,lte,lt]** \[number,required\]: Condition for meeting this threshold.
 - **serviceLevel** \[map, optional\]: Specifies whether this indicator is a [service level indicator](https://landing.google.com/sre/sre-book/chapters/service-level-objectives).
 
   ```yaml
