@@ -3,7 +3,7 @@ In order to adjust the thresholds for indicators in a particular deployment or a
 Let's use this indicator document for our example:
 ```
 ---
-apiVersion: v0
+apiVersion: v1alpha1
 
 product:
   name: my-component
@@ -18,9 +18,11 @@ indicators:
   promql: test_query
   thresholds:
   - level: warning
-    gte: 50
+    operator: gte
+    value: 50
   - level: critical
-    gt: 100
+    operator: gt
+    value: 100
 ```
 
 To adjust the thresholds of the indicator in the example document, we need to create a patch file in a git repository specified in the registry configuration (see [Configuration and Patches](Configuration-and-Patches)). We will `remove` the `warning` threshold and `replace` the `critical` threshold value with 200.
@@ -43,14 +45,15 @@ operations:
 - op: replace
   path: /indicators/name=example_indicator/thresholds/level=critical
   value:
-    level: critical 
-    gt: 200
+    level: critical
+    operator: gt
+    value: 200
 ```
 
 The finalized document will look like this:
 ```
 ---
-apiVersion: v0
+apiVersion: v1alpha1
 
 product:
   name: my-component
@@ -65,5 +68,6 @@ indicators:
   promql: test_query
   thresholds:
   - level: critical
-    gt: 200
+    operator: gt
+    value: 200
 ```
