@@ -3,7 +3,7 @@ Now let's take a look at each field in detail.
 - **apiVersion** \[string, required\]: The api version used in this document. 'v1alpha1' and 'v0' are the only currently supported versions.
   
   ```yaml
-  apiVersion: v1alpha1
+  apiVersion: apps.pivotal.io/v1alpha1
   ```
 
 - **product** \[map, required\]: Information about the product
@@ -21,8 +21,9 @@ Now let's take a look at each field in detail.
 
   ```yaml
   metadata:
-    deployment: awesome_cluster_1
-    source_id: abcd-1234
+    labels:
+      deployment: awesome_cluster_1
+      source_id: abcd-1234
   ```
 
   - *Reserved variable names*: Some variable names are reserved for specific uses and should not be used as metadata keys. This includes:

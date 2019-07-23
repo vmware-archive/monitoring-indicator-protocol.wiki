@@ -8,30 +8,32 @@ The Monitoring Indicator Protocol is an **observability as code** project which 
 
 All of the packages in this repository consume a YAML formatted file. This file should live next the to code and describes how the product should be observed. Before breaking down each field, let's look at a simple example:
 
-```
+```yaml
 ---
-apiVersion: v1alpha1
+apiVersion: apps.pivotal.io/v1alpha1
 
-product:
-  name: The Product
-  version: 0.0.1
-
-metadata:
-  deployment: awesome_cluster_1
-
-indicators:
-- name: http_traffic
-  promql: rate(http_responses_total{deployment="$deployment",source_id="my-product-source"}[1m])
-  thresholds:
-  - level: critical
-    operator: gte
-    value: 2000
-  - level: warning
-    operator: gte
-    value: 1500
-  documentation:
-    title: HTTP Traffic
-    description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
+spec:
+  product:
+    name: The Product
+    version: 0.0.1
+  
+  metadata:
+    labels:
+      deployment: awesome_cluster_1
+  
+  indicators:
+  - name: http_traffic
+    promql: rate(http_responses_total{deployment="$deployment",source_id="my-product-source"}[1m])
+    thresholds:
+    - level: critical
+      operator: gte
+      value: 2000
+    - level: warning
+      operator: gte
+      value: 1500
+    documentation:
+      title: HTTP Traffic
+      description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
 ```
 
 More details about the indicator format can be found in the [reference documentation](Indicator-Document-Reference).

@@ -45,7 +45,7 @@ match:
 
 operations:
 - type: replace
-  path: /indicators/name=http_traffic/thresholds?/-
+  path: /spec/indicators/name=http_traffic/thresholds?/-
   value:
     level: warning
     gte: 50
@@ -77,7 +77,7 @@ operations:
   ```yaml
   operations:
   - type: replace
-    path: /indicators/name=http_traffic/thresholds?/-
+    path: /spec/indicators/name=http_traffic/thresholds?/-
     value:
       level: warning
       gte: 50

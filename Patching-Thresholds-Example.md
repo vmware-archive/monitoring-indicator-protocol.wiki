@@ -1,33 +1,35 @@
 In order to adjust the thresholds for indicators in a particular deployment or application, operators can use the patch file capability of the registry.
 
 Let's use this indicator document for our example:
-```
+```yaml
 ---
-apiVersion: v1alpha1
+apiVersion: apps.pivotal.io/v1alpha1
 
-product:
-  name: my-component
-  version: 1.2.3
-
-metadata:
-  deployment: my-service-deployment
-  source_id: my-metric-source
-
-indicators:
-- name: example_indicator
-  promql: test_query
-  thresholds:
-  - level: warning
-    operator: gte
-    value: 50
-  - level: critical
-    operator: gt
-    value: 100
+spec:
+  product:
+    name: my-component
+    version: 1.2.3
+  
+  metadata:
+    labels:
+      deployment: my-service-deployment
+      source_id: my-metric-source
+  
+  indicators:
+  - name: example_indicator
+    promql: test_query
+    thresholds:
+    - level: warning
+      operator: gte
+      value: 50
+    - level: critical
+      operator: gt
+      value: 100
 ```
 
 To adjust the thresholds of the indicator in the example document, we need to create a patch file in a git repository specified in the registry configuration (see [Configuration and Patches](Configuration-and-Patches)). We will `remove` the `warning` threshold and `replace` the `critical` threshold value with 200.
  
-```
+```yaml
 ---
 apiVersion: v0/patch
 
@@ -51,23 +53,25 @@ operations:
 ```
 
 The finalized document will look like this:
-```
+```yaml
 ---
 apiVersion: v1alpha1
 
-product:
-  name: my-component
-  version: 1.2.3
-
-metadata:
-  deployment: my-service-deployment
-  source_id: my-metric-source
-
-indicators:
-- name: example_indicator
-  promql: test_query
-  thresholds:
-  - level: critical
-    operator: gt
-    value: 200
+spec:
+  product:
+    name: my-component
+    version: 1.2.3
+  
+  metadata:
+    labels:
+      deployment: my-service-deployment
+      source_id: my-metric-source
+  
+  indicators:
+  - name: example_indicator
+    promql: test_query
+    thresholds:
+    - level: critical
+      operator: gt
+      value: 200
 ```

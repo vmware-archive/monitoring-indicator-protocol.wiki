@@ -15,27 +15,29 @@ When generating Grafana dashboards, Indicator Protocol will replace `$step` with
 ## Usage with Prometheus alerting rules
 When generating Prometheus alerting rules, Indicator Protocol will use the `alert` configuration in the indicator document to interpolate the `$step` variable. The `alert.for` will be used to fill the [corresponding clause](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) in the alerting rule.
 Given the following indicator document:
-```
+```yaml
 ---
-apiVersion: v1alpha1
+apiVersion: apps.pivotal.io/v1alpha1
 
-product:
-  name: my-component
-  version: 1.2.3
+spec:
 
-indicators:
-- name: doc_performance_indicator
-  promql: avg_over_time(demo_latency[$step])
-  thresholds:
-  - level: warning
-    operator: gte
-    value: 50
-  alert:
-    for: 5m
-    step: 2m
+  product:
+    name: my-component
+    version: 1.2.3
+  
+  indicators:
+  - name: doc_performance_indicator
+    promql: avg_over_time(demo_latency[$step])
+    thresholds:
+    - level: warning
+      operator: gte
+      value: 50
+    alert:
+      for: 5m
+      step: 2m
 ```
 The following Prometheus alerting rule will be generated:
-```
+```yaml
 ---
 groups:
 - name: my-component
