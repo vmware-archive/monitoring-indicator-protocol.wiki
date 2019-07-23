@@ -14,7 +14,7 @@
 
 - **thresholds** \[array,optional\]: Specifies the alerting thresholds for the indicator.
 
-  apiVersion: v1alpha1
+  apiVersion: apps.pivotal.io/v1alpha1
   ```yaml
   thresholds:
   - level: critical
