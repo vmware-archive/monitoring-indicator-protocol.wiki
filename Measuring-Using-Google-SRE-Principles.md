@@ -8,7 +8,7 @@ Indicators have a unique name, a PromQL query, and thresholds for measuring stat
 
 ### Traffic example
 
-```
+```yaml
 - name: http_traffic
   promql: rate(http_responses_total[1m])
   thresholds:
@@ -46,7 +46,7 @@ Building on KPIs from above, SLIs can be tied to an object and signal that up-ti
 
 ### Latency example
 
-```
+```yaml
 - name: http_latency
   # the percentage of requests that complete within 300ms
   promql: sum(rate(http_request_duration_seconds_bucket{le="0.3"}[1m])) / sum(rate(http_request_duration_seconds_count[1m]))
@@ -60,7 +60,7 @@ Building on KPIs from above, SLIs can be tied to an object and signal that up-ti
 
 ### Error Rate example
 
-```
+```yaml
 - name: http_error_ratio
   promql: sum(rate(http_responses_total{code="500"}[1m])) / sum(rate(http_responses_total[1m]))
   thresholds:
