@@ -24,7 +24,7 @@ Indicators have a unique name, a PromQL query, and thresholds for measuring stat
 
 ### Saturation example
 
-```
+```yaml
 - name: cpu_usage
   promql: avg_over_time(cpu[2m])
   thresholds:
