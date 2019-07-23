@@ -20,11 +20,9 @@ Given the following indicator document:
 apiVersion: apps.pivotal.io/v1alpha1
 
 spec:
-
   product:
     name: my-component
     version: 1.2.3
-  
   indicators:
   - name: doc_performance_indicator
     promql: avg_over_time(demo_latency[$step])
