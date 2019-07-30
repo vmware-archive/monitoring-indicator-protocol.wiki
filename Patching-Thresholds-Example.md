@@ -5,15 +5,15 @@ Let's use this indicator document for our example:
 ---
 apiVersion: apps.pivotal.io/v1alpha1
 
+metadata:
+  labels:
+    deployment: my-service-deployment
+    source_id: my-metric-source
+  
 spec:
   product:
     name: my-component
     version: 1.2.3
-  
-  metadata:
-    labels:
-      deployment: my-service-deployment
-      source_id: my-metric-source
   
   indicators:
   - name: example_indicator
@@ -43,9 +43,9 @@ match:
 
 operations:
 - op: remove
-  path: /indicators/name=example_indicator/thresholds/level=warning
+  path: /spec/indicators/name=example_indicator/thresholds/level=warning
 - op: replace
-  path: /indicators/name=example_indicator/thresholds/level=critical
+  path: /spec/indicators/name=example_indicator/thresholds/level=critical
   value:
     level: critical
     operator: gt
@@ -55,17 +55,17 @@ operations:
 The finalized document will look like this:
 ```yaml
 ---
-apiVersion: v1alpha1
+apiVersion: apps.pivotal.io/v1alpha1
 
+metadata:
+  labels:
+    deployment: my-service-deployment
+    source_id: my-metric-source
+  
 spec:
   product:
     name: my-component
     version: 1.2.3
-  
-  metadata:
-    labels:
-      deployment: my-service-deployment
-      source_id: my-metric-source
   
   indicators:
   - name: example_indicator
