@@ -10,8 +10,7 @@ All of the packages in this repository consume a YAML formatted file. This file 
 
 ```yaml
 ---
-apiVersion: apps.pivotal.io/v1alpha1
-
+apiVersion: apps.pivotal.io/v1
 spec:
   product:
     name: The Product
