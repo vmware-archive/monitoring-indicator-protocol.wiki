@@ -21,12 +21,12 @@ registry --port 8080 \
     -tls-root-ca-pem ca.pem \
 
 # POST an indicator document to the registry
-curl "https://localhost:8080/v1alpha1/register?deployment=test-123&project=test-abc" \
+curl "https://localhost:8080/v1/register?deployment=test-123&project=test-abc" \
     -d "$(cat ./example.yml)" \
     --cert client.pem --key client.key --cacert ca.pem
 
 # GET the array of all registered indicator documents
-curl "https://localhost:8080/v1alpha1/indicator-documents" \
+curl "https://localhost:8080/v1/indicator-documents" \
     --cert client.pem --key client.key --cacert ca.pem
 ```
 
