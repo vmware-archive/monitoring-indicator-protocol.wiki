@@ -3,7 +3,7 @@ In order to adjust the thresholds for indicators in a particular deployment or a
 Let's use this indicator document for our example:
 ```yaml
 ---
-apiVersion: apps.pivotal.io/v1alpha1
+apiVersion: apps.pivotal.io/v1
 
 metadata:
   labels:
@@ -55,7 +55,7 @@ operations:
 The finalized document will look like this:
 ```yaml
 ---
-apiVersion: apps.pivotal.io/v1alpha1
+apiVersion: apps.pivotal.io/v1
 
 metadata:
   labels:
