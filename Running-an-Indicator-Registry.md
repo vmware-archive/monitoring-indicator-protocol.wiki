@@ -10,8 +10,8 @@ tools can use this information to draw graphs and trigger alerts on the indicato
 * `-config` takes a yaml document with [patch locations](Configuration-and-Patches)
 
 It exposes two HTTP endpoints:
-1. `POST /v1alpha1/register` It also takes an list of key/value pairs as URL-encoded query parameters. If these key/value pairs match an existing document, the posted document will overwrite the stored document.
-1. `GET /v1alpha1/indicator-documents` This returns the list of all currently registered indicator documents as a json array.
+1. `POST /v1/register` It also takes an list of key/value pairs as URL-encoded query parameters. If these key/value pairs match an existing document, the posted document will overwrite the stored document.
+1. `GET /v1/indicator-documents` This returns the list of all currently registered indicator documents as a json array.
 
 ```bash
 go install github.com/pivotal/monitoring-indicator-protocol/cmd/registry
