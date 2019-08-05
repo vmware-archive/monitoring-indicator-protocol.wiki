@@ -50,7 +50,7 @@ Now let's take a look at each field in detail.
       - **name** \[string, required\]: The name of the product used to name dashboards,   determine icons, etc. (e.g. rabbitmq, redis, mysql). Used along with metadata by the   indicator-registry to ID and upsert this document.
       - **version** \[string, required\]: The product's version. Used by monitoring tools so   Operators know which version they are dealing with. 
   
-  - **indicators** \[array, optional\]: Defines a list things that are measured [in line with   the SRE principles](Measuring-Using-Google-SRE-Principles). See [Indicator   Reference](Indicator-Reference) for details: 
+  - **indicators** \[array, optional\]: Defines a list things that are measured [in line with the SRE principles](Measuring-Using-Google-SRE-Principles). See [Indicator   Reference](Indicator-Reference) for details: 
   
     ```yaml
     indicators:

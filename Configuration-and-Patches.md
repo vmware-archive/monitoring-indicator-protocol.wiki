@@ -34,9 +34,11 @@ A configuration file can be provided to the registry with information about wher
 
 ## Patch Format
 The patch format uses [go-patch](https://github.com/cppforlife/go-patch) to apply patches to the raw indicator documents as they are registered. See BOSH's [ops files documentation](https://bosh.io/docs/cli-ops-files/#ops) for some good examples.
+
 ```yaml
 ---
-apiVersion: v0/patch
+apiVersion: apps.pivotal.io/v1
+kind: IndicatorDocumentPatch
 
 match:
   product:
@@ -52,10 +54,15 @@ operations:
 ```
 
 ### Attributes
-- **apiVersion** \[string, required\]: The indicator protocol version used in this document. 'v0/patch' is the only supported version.
+- **apiVersion** \[string, required\]: The indicator protocol version used in this document. `v0/patch` and `apps.pivotal.io/v1` are the only supported versions. `v0/patch` is deprecated, and will be removed in a future release.
 
   ```yaml
-  apiVersion: v0/patch
+  apiVersion: apps.pivotal.io/v1
+  ```
+- **kind** \[string, required\]: Must be `"IndicatorDocumentPatch"`, if the document is version `apps.pivotal.io/v1`. Not required for `v0/patch`.
+
+  ```yaml
+  kind: IndicatorDocumentPatch
   ```
 
 - **match** \[map, required\]

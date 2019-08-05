@@ -27,15 +27,6 @@
   - **level** \[string,required\]: Severity level, `critical` and `warning` produce "Red critical" and "Yellow warning" in documentation. Also impacts Indicator Status.
   - **operator** \[string,required\]: one of `[gt,gte,eq,neq,lte,lt]`
   - **value** \[number,required\]: Condition for meeting this threshold
-- **serviceLevel** \[map, optional\]: Specifies whether this indicator is a [service level indicator](https://landing.google.com/sre/sre-book/chapters/service-level-objectives).
-
-  ```yaml
-  serviceLevel:
-    objective: 99.5
-  ```
-
-  - **objective** \[number\]: Service level objective (e.g. 99.99)
-  - *note*: `serviceLevel: null` or the absence of the key means that the indicator is not an SLI.
 - **alert** \[map, optional\]: Specifies [alerting configuration](https://github.com/pivotal/monitoring-indicator-protocol/wiki/$step-and-alert-configuration)
 
   ```yaml

@@ -31,7 +31,8 @@ To adjust the thresholds of the indicator in the example document, we need to cr
  
 ```yaml
 ---
-apiVersion: v0/patch
+apiVersion: apps.pivotal.io/v1
+kind: IndicatorDocumentPatch
 
 match:
   product:
