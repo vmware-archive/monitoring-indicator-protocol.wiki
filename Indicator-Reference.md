@@ -12,6 +12,12 @@
 
   - *note*: [$step](https://github.com/pivotal/monitoring-indicator-protocol/wiki/$step-and-alert-configuration) can be inserted into the promql range selector, like so: `promql: rate(http_responses_error[$step])`
 
+- **type** \[string,optional\]: one of `[sli, kpi, other]` [Indicator type](https://github.com/pivotal/monitoring-indicator-protocol/wiki/Indicator-Types) (default `other`).
+
+  ```yaml
+  type: sli
+  ```
+
 - **thresholds** \[array,optional\]: Specifies the alerting thresholds for the indicator.
 
   ```yaml
