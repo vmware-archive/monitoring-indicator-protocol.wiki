@@ -3,7 +3,7 @@ In order to adjust the thresholds for indicators in a particular deployment or a
 Let's use this indicator document for our example:
 ```yaml
 ---
-apiVersion: indicatorprotocol/v1
+apiVersion: indicatorprotocol.io/v1
 
 metadata:
   labels:
@@ -31,7 +31,7 @@ To adjust the thresholds of the indicator in the example document, we need to cr
  
 ```yaml
 ---
-apiVersion: indicatorprotocol/v1
+apiVersion: indicatorprotocol.io/v1
 kind: IndicatorDocumentPatch
 
 match:
@@ -56,7 +56,7 @@ operations:
 The finalized document will look like this:
 ```yaml
 ---
-apiVersion: indicatorprotocol/v1
+apiVersion: indicatorprotocol.io/v1
 
 metadata:
   labels:

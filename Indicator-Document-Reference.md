@@ -1,9 +1,9 @@
 Now let's take a look at each field in detail.
 
-- **apiVersion** \[string, required\]: The api version used in this document. 'indicatorprotocol/v1' and 'v0' are the only currently supported versions, although `v0` will be deprecated soon.
+- **apiVersion** \[string, required\]: The api version used in this document. 'indicatorprotocol.io/v1' and 'v0' are the only currently supported versions, although `v0` will be deprecated soon.
   
   ```yaml
-  apiVersion: indicatorprotocol/v1
+  apiVersion: indicatorprotocol.io/v1
   ```
 
 - **metadata** \[map, optional\]: A map containing just the key `labels`, following the [k8s conventions for metadata](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#metadata).

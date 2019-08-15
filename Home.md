@@ -10,7 +10,7 @@ All of the packages in this repository consume a YAML formatted file. This file 
 
 ```yaml
 ---
-apiVersion: indicatorprotocol/v1
+apiVersion: indicatorprotocol.io/v1
 spec:
   product:
     name: The Product

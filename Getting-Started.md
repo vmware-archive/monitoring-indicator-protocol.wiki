@@ -13,7 +13,7 @@ We can use Diego as an example component for our document.
     # This is the schema version of the indicator protocol.
     # This must be a schema version supported by your release of monitoring indicator protocol.
     # Currently, only v0 exists.
-    apiVersion: indicatorprotocol/v1
+    apiVersion: indicatorprotocol.io/v1
   
     spec:
       product:
@@ -52,7 +52,7 @@ We can use Diego as an example component for our document.
  
     ```yaml
     ---
-    apiVersion: indicatorprotocol/v1
+    apiVersion: indicatorprotocol.io/v1
   
     spec:
       product:
