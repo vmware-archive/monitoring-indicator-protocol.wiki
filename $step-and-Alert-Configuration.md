@@ -17,7 +17,7 @@ When generating Prometheus alerting rules, Indicator Protocol will use the `aler
 Given the following indicator document:
 ```yaml
 ---
-apiVersion: apps.pivotal.io/v1
+apiVersion: indicatorprotocol/v1
 
 spec:
   product:
