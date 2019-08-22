@@ -11,6 +11,8 @@ All of the packages in this repository consume a YAML formatted file. This file 
 ```yaml
 ---
 apiVersion: indicatorprotocol.io/v1
+kind: IndicatorDocument
+
 spec:
   product:
     name: The Product
