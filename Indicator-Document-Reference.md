@@ -6,6 +6,12 @@ Now let's take a look at each field in detail.
   apiVersion: indicatorprotocol.io/v1
   ```
 
+- **kind** \[string, required\]: The kind of the object. For documents, this value is always `IndicatorDocument` to differentiate them from patches.
+  
+  ```yaml
+  kind: IndicatorDocument
+  ```
+
 - **metadata** \[map, optional\]: A map containing just the key `labels`, following the [k8s conventions for metadata](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#metadata).
 
   ```yaml
