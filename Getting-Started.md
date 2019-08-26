@@ -14,7 +14,8 @@ We can use Diego as an example component for our document.
     # This must be a schema version supported by your release of monitoring indicator protocol.
     # Currently, the only versions are v0 and indicatorprotocol.io/v1.
     apiVersion: indicatorprotocol.io/v1
-  
+    kind: IndicatorDocument  
+
     spec:
       product:
         name: diego
@@ -48,11 +49,12 @@ We can use Diego as an example component for our document.
 
     We can see that Diego emits some information about the amount of memory available to run tasks.
  
-1. We can add a chart for the available memory by adding an indicator.
+1. We can add a chart for the available memory metric by adding an indicator for that metric to our document.
  
     ```yaml
     ---
     apiVersion: indicatorprotocol.io/v1
+    kind: IndicatorDocument
   
     spec:
       product:
@@ -68,3 +70,57 @@ We can use Diego as an example component for our document.
       # In this example, indicator protocol will interpolate the value for deployment ("cf") within the promQL query
         promql: CapacityRemainingMemory{source_id="rep",deployment="$deployment"}
     ```
+
+## Adding documentation
+
+1. In addition to defining a dashboard, we can build documentation into an indicator. This allows us to inform people about why the indicator is important and how to react to threshold violations. All documentation fields are optional. Typically, `title`, `description`, and `recommendedResponse` are provided.
+
+```
+    - name: diego:rep:memory:remaining
+      promql: sum(CapacityRemainingMemory{source_id="rep",deployment="$deployment"})
+      documentation:
+        title: Remaining MemoryCapacity
+        description: |
+          Remaining amount in MiB of memory available for this cell to allocate to containers. Emitted every 60 seconds.
+        recommendedResponse: |
+          1. Stare quizically at the graph for a few moments
+          1. Reboot something?
+```
+
+The fields under the documentation key are free form, and you may define whatever you like. However, the `title` key has special significance. If defined, it takes the place of the indicator name as the title of generated dashboards. Markdown syntax is supported in the values for these fields.
+
+1. We can also add alerting thresholds to an indicator. These thresholds will render on the indicator's graph in Healthwatch. If configured, these thresholds can also be exported as Prometheus alerting rules. Each level added needs an accompanying operator (options include `"lt"`, `"lte"`, `"eq"`, `"neq"`, `"gte"`, `"gt"`)
+
+```
+    - name: diego:rep:memory:remaining
+      promql: sum(CapacityRemainingMemory{source_id="rep",deployment="$deployment"})
+      thresholds:
+        # This creates two thresholds on graphs, and two alerting rules.
+        # One rule will fire a critical alert if available memory drops below 32GB
+        # the other will fire a warning if memory falls below 64GB
+        - level: critical
+          lte: 32768
+        - level: warning
+          operator: lte
+          value: 65536
+```
+
+1. And we can add an alert object to add specific details to your threshold.
+
+```
+   - name: diego:rep:memory:remaining
+     promql: sum(CapacityRemainingMemory{source_id="rep",deployment="$deployment"})
+     thresholds:
+       - level: critical
+         gte: 32768
+     alert:
+       # For is the amount of time for which a threshold must be violated before an alert will fire
+       # The time unit must be specified (m or s)
+       # The default behavior is to trip the alert immediately upon threshold breach
+       - for: 20m
+```
+
+To try out your prometheus alert rules, use the [indicator-format](Indicator-Format) executable provided in our GitHub release.
+
+### Conclusion
+Indicator documents allow you to specify how your metrics should be monitored, as well as documenting the appropriate responses, units of measure, and so on. If you want to see an example of a well-fleshed-out indicator document, look at our [example indicator](../blob/master/example_indicators.yml). 
