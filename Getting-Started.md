@@ -139,6 +139,46 @@ In order to see your indicators in a dashboard, the document needs a layout. If 
 Importantly, the list of indicators above must match the names defined in the indicators section. 
 
 ### Populating a dashboard using Grafana
+We recommend installing grafana locally using homebrew.
+
+```
+brew update
+brew install grafana
+```
+
+You will need a yaml configuration file to specify a path to scrape to find dashboards created by the grafana controller. This file needs to be in `/usr/local/etc/grafana/provisioning/dashboards/`
+
+We've created a sample, called indi-dashes.yml:
+
+```
+apiVersion: 1
+
+providers:
+  # <string> an unique provider name
+- name: 'Indicator-Dashboards'
+  # <int> org id. will default to orgId 1 if not specified
+  orgId: 1
+  # <string, required> name of the dashboard folder. Required
+  folder: 'indie-dashes'
+  # <string> folder UID. will be automatically generated if not specified
+  folderUid: ''
+  # <string, required> provider type. Required
+  type: file
+  # <bool> disable dashboard deletion
+  disableDeletion: false
+  # <bool> enable dashboard editing
+  editable: true
+  # <int> how often Grafana will scan for changed dashboards
+  updateIntervalSeconds: 10
+  options:
+    # <string, required> path to dashboard files on disk. Required
+    path: /tmp/dashboards
+```
+To start grafana, run `brew services start grafana`.
+
+### Start Indicator Protocol using Docker
+Follow the instructions in the [docker-compose README](https://github.com/pivotal/monitoring-indicator-protocol/tree/master/docker-compose).
+
 
 ### Conclusion
 Indicator documents allow you to specify how your metrics should be monitored, as well as documenting the appropriate responses, units of measure, and so on. If you want to see an example of a well-fleshed-out indicator document, look at our [example indicator](../blob/master/example_indicators.yml). 
