@@ -122,5 +122,23 @@ The fields under the documentation key are free form, and you may define whateve
 
 To try out your prometheus alert rules, use the [indicator-format](Indicator-Format) executable provided in our GitHub release.
 
+### Adding a layout
+In order to see your indicators in a dashboard, the document needs a layout. If no layout is provided, the layout will default to three sections, one for indicators with type "sli", one for type "kpi", and one for untagged indicators. Every indicator will end up in the final dashboards. To customize the dashboard's appearance, you will need to add a layout section to your indicator document.
+
+```
+  layout:
+    owner: Diego Team
+    title: Diego Product
+    description: A description
+    sections:
+    - title: Indicators
+      description: This section includes indicators
+      indicators:
+      - diego:rep:memory:remaining
+```
+Importantly, the list of indicators above must match the names defined in the indicators section. 
+
+### Populating a dashboard using Grafana
+
 ### Conclusion
 Indicator documents allow you to specify how your metrics should be monitored, as well as documenting the appropriate responses, units of measure, and so on. If you want to see an example of a well-fleshed-out indicator document, look at our [example indicator](../blob/master/example_indicators.yml). 
