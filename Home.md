@@ -1,4 +1,4 @@
-# Getting Started
+# Overview
 
 The Monitoring Indicator Protocol is an **observability as code** project which allows developers to define and expose performance, scaling, and service level indicators for monitoring and alerting. It encourages the practices of **Site Reliability Engineering** or **SRE** as defined in [Google's freely available SRE book](https://landing.google.com/sre/book/index.html). SRE is seeing wide adoption across the industry as a method of delivering features at the maximum sustainable velocity by using tools like agreed upon availability targets.
 
