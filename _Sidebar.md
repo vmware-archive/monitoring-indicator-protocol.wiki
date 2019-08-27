@@ -1,6 +1,7 @@
 [Home](Home)
 
 ### Developer Guide
+- [Getting Started](Getting-Started)
 - [Determine what to Measure](Measuring-Using-Google-SRE-Principles)
 - [Distributing Indicator Definitions](Distributing-Indicator-Definitions)
 - [Generating Docs, Prometheus Alerts, and Grafana Dashboards](Indicator-Format)
