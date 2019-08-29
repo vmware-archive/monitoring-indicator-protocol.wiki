@@ -1,3 +1,5 @@
+We have provided a script that will start up all of our services within docker containers. For more information, see [developing with docker.](https://github.com/pivotal/monitoring-indicator-protocol/tree/master/docker-compose#developing-with-docker)
+
 The `registry` command is a web service that holds a list of current indicators for each deployment. Monitoring
 tools can use this information to draw graphs and trigger alerts on the indicator expressions and thresholds. 
 
