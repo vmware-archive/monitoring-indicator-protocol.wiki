@@ -12,7 +12,7 @@
 - [Indicator Reference](Indicator-Reference)
 
 ### Operator Guide
-- [Running an Indicator Registry](Running-an-Indicator-Registry)
+- [Running an Indicator Registry](Running-an-Indicator-Registry-&-Registry-Proxy)
 - [Running Grafana, Prometheus and Status Controllers](Running-Grafana%2C-Prometheus-and-Status-Controllers)
 - [Configuration and Patches](Configuration-and-Patches)
   - [Patching Thresholds Example](Patching-Thresholds-Example)
