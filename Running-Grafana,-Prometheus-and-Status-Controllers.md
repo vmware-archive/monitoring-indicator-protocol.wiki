@@ -1,3 +1,5 @@
+We have provided a script that will start up all of our services within docker containers. For more information, see [developing with docker.](https://github.com/pivotal/monitoring-indicator-protocol/tree/master/docker-compose#developing-with-docker)
+
 # Grafana Dashboard Controller
 `grafana_dashboard_controller` is a service that continuously generates [Grafana dashboard files](http://docs.grafana.org/administration/provisioning/#dashboards) from indicator documents stored in the indicator registry.
 
