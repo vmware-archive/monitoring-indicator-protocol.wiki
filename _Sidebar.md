@@ -13,6 +13,6 @@
 
 ### Operator Guide
 - [Running an Indicator Registry](Running-an-Indicator-Registry)
-- [Running Grafana, Prometheus and Status Controllers](Running-Grafana-Prometheus-&-Status-Controllers)
+- [Running Grafana, Prometheus and Status Controllers](Running-Grafana,-Prometheus-&-Status-Controllers)
 - [Configuration and Patches](Configuration-and-Patches)
   - [Patching Thresholds Example](Patching-Thresholds-Example)
