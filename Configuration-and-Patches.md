@@ -91,8 +91,8 @@ operations:
   ```
 
   - **type** \[string, required\]: operation type: replace, remove
-  - **path** \[string, required\]: path
-  - **value** \[*, optional\]: A yaml value to replace the element at the specified path (required for `replace`, and must not be provided for `remove`). Value must be of the same type as whatever is being replaced.
+  - **path** \[string, required\]: path to the location to operate on. Note the `?` and `-` above. As noted in the [`go-patch` documentation](https://github.com/cppforlife/go-patch/tree/master/docs), a `?` allows you to refer to a hash key that may or may not exist, and a `-` targets an imaginary index one after an array. So, the path above can be read as "after the last item in the array under the thresholds key, but add an empty array after thresholds if the thresholds key doesn't exist". 
+  - **value** \[\*, optional\]: A yaml value to replace the element at the specified path (required for `replace`, and must not be provided for `remove`). Value must be of the same type as whatever is being replaced.
 
 ### Error handling
 When a patch operation fails, a message is logged via the indicator registry, and the rest of successful patch operations are applied.

@@ -53,7 +53,7 @@ operations:
     value: 200
 ```
 
-The finalized document will look like this:
+The final document will look like this:
 ```yaml
 ---
 apiVersion: indicatorprotocol.io/v1
@@ -76,3 +76,4 @@ spec:
       operator: gt
       value: 200
 ```
+
