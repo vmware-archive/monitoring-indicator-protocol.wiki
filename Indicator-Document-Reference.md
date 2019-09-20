@@ -64,9 +64,11 @@ Now let's take a look at each field in detail.
       promql: rate(http_responses_total{deployment="$deployment",source_id="my-product-source"}[1m])
       thresholds:
       - level: critical
-        gte: 2000
+        operator: gte
+        value: 2000
       - level: warning
-        gte: 1500
+        operator: gte
+        value: 1500
       documentation:
         title: HTTP Traffic
         description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
