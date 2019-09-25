@@ -10,6 +10,7 @@
 - [Indicator Types](Indicator-Types)
 - [Indicator Document Reference](Indicator-Document-Reference)
 - [Indicator Reference](Indicator-Reference)
+- [Indicator Registry API Reference](Indicator-Registry-API)
 
 ### Operator Guide
 - [Indicator Protocol Architecture Overview](Indicator-Protocol-Architecture-Overview)
