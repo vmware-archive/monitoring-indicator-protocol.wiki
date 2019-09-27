@@ -13,14 +13,14 @@ All of the packages in this repository consume a YAML formatted file. This file 
 apiVersion: indicatorprotocol.io/v1
 kind: IndicatorDocument
 
+metadata:
+  labels:
+    deployment: awesome_cluster_1
+  
 spec:
   product:
     name: The Product
     version: 0.0.1
-  
-  metadata:
-    labels:
-      deployment: awesome_cluster_1
   
   indicators:
   - name: http_traffic
