@@ -1,3 +1,6 @@
+Indicator Documents are the data interchange format specified by the Indicator Protocol. Note that **documents are uniquely identified by their product name and metadata**. This implies that documents with the same name and metadata will overwrite each other. **If you have multiple documents with the same product name, you must put a uniquely identifying key/value pair in their metadata field**, or they will overwrite each other in the registry. Convention is to use `component: bosh_job_name` for BOSH components (jobs).
+
+
 Now let's take a look at each field in detail.
 
 - **apiVersion** \[string, required\]: The api version used in this document. 'indicatorprotocol.io/v1' and 'v0' are the only currently supported versions, although `v0` will be deprecated soon.
