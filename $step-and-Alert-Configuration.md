@@ -18,6 +18,7 @@ Given the following indicator document:
 ```yaml
 ---
 apiVersion: indicatorprotocol.io/v1
+kind: IndicatorDocument
 
 spec:
   product:
