@@ -4,6 +4,7 @@ Let's use this indicator document for our example:
 ```yaml
 ---
 apiVersion: indicatorprotocol.io/v1
+kind: IndicatorDocument
 
 metadata:
   labels:
@@ -27,7 +28,7 @@ spec:
       value: 100
 ```
 
-To adjust the thresholds of the indicator in the example document, we need to create a patch file in a git repository specified in the registry configuration (see [Configuration and Patches](Configuration-and-Patches)). We will `remove` the `warning` threshold and `replace` the `critical` threshold value with 200.
+To adjust the thresholds of the indicator in the example document, we need to create a patch file in a git repository specified in the registry configuration (see [Configuration and Patches](Configuration-and-Patches)). We will `remove` the `warning` threshold and `replace` the `critical` threshold value with 200. **NOTE: When patching an indicator, you should use the name of the indicator, not the index. Otherwise, future updates to the indicator document are likely to break your patch files.**
  
 ```yaml
 ---
@@ -57,6 +58,7 @@ The final document will look like this:
 ```yaml
 ---
 apiVersion: indicatorprotocol.io/v1
+kind: IndicatorDocument
 
 metadata:
   labels:
