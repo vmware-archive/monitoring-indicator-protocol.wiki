@@ -13,6 +13,23 @@ Now let's take a look at each field in detail.
     - [version](Indicator-Document-Reference#specproductversion)
   - [indicators](Indicator-Document-Reference#specindicators)
     - [name](Indicator-Document-Reference#specindicatorname)
+    - [promql](Indicator-Document-Reference#specindicatorpromql)
+    - [type](Indicator-Document-Reference#specindicatortype)
+    - [thresholds](Indicator-Document-Reference#specindicatorthresholds)
+      - [level](Indicator-Document-Reference#specindicatorthresholdlevel)
+      - [operator](Indicator-Document-Reference#specindicatorthresholdoperator)
+      - [value](Indicator-Document-Reference#specindicatorthresholdvalue)
+    - [alert](Indicator-Document-Reference#specindicatoralert)
+      - [for](Indicator-Document-Reference#specindicatoralertfor)
+      - [step](Indicator-Document-Reference#specindicatoralertstep)
+    - [presentation](Indicator-Document-Reference#specindicatorpresentation)
+      - [chartType](Indicator-Document-Reference#specindicatorpresentationcharttype)
+      - [currentValue](Indicator-Document-Reference#specindicatorpresentationcurrentvalue)
+      - [frequency](Indicator-Document-Reference#specindicatorpresentationfrequency)
+      - [labels](Indicator-Document-Reference#specindicatorpresentationlabels)
+      - [units](Indicator-Document-Reference#specindicatorpresentationunits)
+    - [documentation](Indicator-Document-Reference#specindicatordocumentation)
+  - [layout](Indicator-Document-Reference#speclayout)
 
 ### apiVersion
 \[string, required\]: The api version used in this document. 'indicatorprotocol.io/v1' and 'v0' are the only currently supported versions, although `v0` will be deprecated soon.
