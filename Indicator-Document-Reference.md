@@ -3,8 +3,10 @@ Indicator Documents are the data interchange format specified by the Indicator P
 
 Now let's take a look at each field in detail.
 
-- [apiVersion](#Indicator-Document-Reference/_edit#apiversion)
-- [kind]
+- [apiVersion](Indicator-Document-Reference#apiversion)
+- [kind](Indicator-Document-Reference#kind)
+- [metadata](Indicator-Document-Reference#metadata)
+  - [labels](Indicator-Document-Reference#metadata/labels)
 
 ### apiVersion
 \[string, required\]: The api version used in this document. 'indicatorprotocol.io/v1' and 'v0' are the only currently supported versions, although `v0` will be deprecated soon.
