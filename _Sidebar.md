@@ -9,7 +9,6 @@
 - [Verifying Your Indicators](Indicator-Verification)
 - [Indicator Types](Indicator-Types)
 - [Indicator Document Reference](Indicator-Document-Reference)
-- [Indicator Reference](Indicator-Reference)
 - [Indicator Registry API](Indicator-Registry-API)
 
 ### Operator Guide
