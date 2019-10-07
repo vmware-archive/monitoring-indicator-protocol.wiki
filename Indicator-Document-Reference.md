@@ -7,6 +7,12 @@ Now let's take a look at each field in detail.
 - [kind](Indicator-Document-Reference#kind)
 - [metadata](Indicator-Document-Reference#metadata)
   - [labels](Indicator-Document-Reference#metadatalabels)
+- [spec](Indicator-Document-Reference#spec)
+  - [product](Indicator-Document-Reference#specproduct)
+    - [name](Indicator-Document-Reference#specproductname)
+    - [version](Indicator-Document-Reference#specproductversion)
+  - [indicators](Indicator-Document-Reference#specindicators)
+    - [name](Indicator-Document-Reference#specindicatorname)
 
 ### apiVersion
 \[string, required\]: The api version used in this document. 'indicatorprotocol.io/v1' and 'v0' are the only currently supported versions, although `v0` will be deprecated soon.
@@ -41,12 +47,12 @@ metadata:
 ```
 
 *Reserved variable names*: Some variable names are reserved for specific uses and should not be used as metadata keys. This includes:
-  - **step**: This is a special variable name used for parameterized range queries. See: [$step and Alert Configuration](%24step-and-Alert-Configuration).
+- **step**: This is a special variable name used for parameterized range queries. See: [$step and Alert Configuration](%24step-and-Alert-Configuration).
 
 *Common metadata keys:*
-  - **deployment**: The bosh deployment name.
-  - **service_broker_guid**: A guid that identifies a service broker. Only service broker deployments should send this key.
-  - **parent_service_broker_guid**: A guid that identifies the service broker which created this service instance. Only service instances should send this key. Allows monitoring tools to nest broker/instance dashboards.
+- **deployment**: The bosh deployment name.
+- **service_broker_guid**: A guid that identifies a service broker. Only service broker deployments should send this key.
+- **parent_service_broker_guid**: A guid that identifies the service broker which created this service instance. Only service instances should send this key. Allows monitoring tools to nest broker/instance dashboards.
 
 ### spec
 \[map, required\]: The spec of this document, following the [k8s API conventions](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#spec-and-status). Contains the keys `product`, `indicators`, and optionally `layout`.
