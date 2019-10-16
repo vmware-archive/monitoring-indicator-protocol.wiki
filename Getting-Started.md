@@ -114,11 +114,14 @@ We can use Diego as an example component for our document.
      promql: sum(CapacityRemainingMemory{source_id="rep",deployment="$deployment"})
      thresholds:
      ...
-     alert:
-       # For is the amount of time for which a threshold must be violated before an alert will fire
+     - level: critical
+       operator: lte
+       value: 32768
+       # `for` is the amount of time for which a threshold must be violated before an alert will fire
        # The time unit must be specified (m or s)
-       # The default behavior is to trip the alert immediately upon threshold breach
-       for: 20m
+       # Prometheus' default behavior is to trip the alert immediately upon threshold breach
+       alert:
+         for: 20m
     ```
     To try out your prometheus alert rules, use the [indicator-format](Indicator-Format) executable provided in our GitHub release.
 
@@ -128,7 +131,6 @@ We can use Diego as an example component for our document.
    ```yaml
    - name: diego:rep:memory:remaining
      promql: sum(CapacityRemainingMemory{source_id="rep",deployment="$deployment"})
-     alert:
      ...
      # Available types are "sli" (Service Level Indicator), "kpi" (Key Performance Indicator) or "other".
      # If type is omitted, it defaults to "other".

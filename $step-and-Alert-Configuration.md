@@ -31,9 +31,9 @@ spec:
     - level: warning
       operator: gte
       value: 50
-    alert:
-      for: 5m
-      step: 2m
+      alert:
+        for: 5m
+        step: 2m
 ```
 The following Prometheus alerting rule will be generated:
 ```yaml

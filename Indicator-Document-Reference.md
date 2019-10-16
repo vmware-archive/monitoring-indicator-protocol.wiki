@@ -19,9 +19,9 @@ Now let's take a look at each field in detail.
       - [level](Indicator-Document-Reference#specindicatorthresholdlevel)
       - [operator](Indicator-Document-Reference#specindicatorthresholdoperator)
       - [value](Indicator-Document-Reference#specindicatorthresholdvalue)
-    - [alert](Indicator-Document-Reference#specindicatoralert)
-      - [for](Indicator-Document-Reference#specindicatoralertfor)
-      - [step](Indicator-Document-Reference#specindicatoralertstep)
+      - [alert](Indicator-Document-Reference#specindicatorthresholdalert)
+        - [for](Indicator-Document-Reference#specindicatorthresholdalertfor)
+        - [step](Indicator-Document-Reference#specindicatorthresholdalertstep)
     - [presentation](Indicator-Document-Reference#specindicatorpresentation)
       - [chartType](Indicator-Document-Reference#specindicatorpresentationcharttype)
       - [currentValue](Indicator-Document-Reference#specindicatorpresentationcurrentvalue)
@@ -157,7 +157,7 @@ thresholds:
 ### spec/[indicator]/[threshold]/value
 \[number,required\]: Condition for meeting this threshold
 
-### spec/[indicator]/alert
+### spec/[indicator]/[threshold]/alert
 \[map, optional\]: Specifies [alerting configuration](https://github.com/pivotal/monitoring-indicator-protocol/wiki/$step-and-alert-configuration)
 
 ```yaml
