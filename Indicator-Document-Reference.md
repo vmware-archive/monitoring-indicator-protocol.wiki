@@ -32,7 +32,7 @@ Now let's take a look at each field in detail.
   - [layout](Indicator-Document-Reference#speclayout)
 
 ### apiVersion
-\[string, required\]: The api version used in this document. 'indicatorprotocol.io/v1' and 'v0' are the only currently supported versions, although `v0` will be deprecated soon.
+\[string, required\]: The api version used in this document. 'indicatorprotocol.io/v1' is the only currently supported version.
   
 ```yaml
 apiVersion: indicatorprotocol.io/v1

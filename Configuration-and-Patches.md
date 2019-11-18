@@ -54,12 +54,12 @@ operations:
 ```
 
 ### Attributes
-- **apiVersion** \[string, required\]: The indicator protocol version used in this document. `v0/patch` and `indicatorprotocol.io/v1` are the only supported versions. `v0/patch` is deprecated, and will be removed in a future release.
+- **apiVersion** \[string, required\]: The indicator protocol version used in this document. `indicatorprotocol.io/v1` is the only supported version.
 
   ```yaml
   apiVersion: indicatorprotocol.io/v1
   ```
-- **kind** \[string, required\]: Must be `"IndicatorDocumentPatch"`, if the document is version `indicatorprotocol.io/v1`. Not required for `v0/patch`.
+- **kind** \[string, required\]: Must be `"IndicatorDocumentPatch"`.
 
   ```yaml
   kind: IndicatorDocumentPatch

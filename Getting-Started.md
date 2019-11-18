@@ -12,7 +12,7 @@ We can use Diego as an example component for our document.
     ---
     # This is the schema version of the indicator protocol.
     # This must be a schema version supported by your release of monitoring indicator protocol.
-    # Currently, the only versions are v0 and indicatorprotocol.io/v1.
+    # Currently, the only version is indicatorprotocol.io/v1.
     apiVersion: indicatorprotocol.io/v1
     kind: IndicatorDocument  
 
