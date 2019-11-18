@@ -15,5 +15,6 @@
 - [Indicator Protocol Architecture Overview](Indicator-Protocol-Architecture-Overview)
 - [Running an Indicator Registry and Proxy](Running-an-Indicator-Registry-&-Proxy)
 - [Running Grafana, Prometheus and Status Controllers](Running-Grafana%2C-Prometheus-and-Status-Controllers)
+- [CF Auth Proxy](CF-Auth-Proxy)
 - [Configuration and Patches](Configuration-and-Patches)
   - [Patching Thresholds Example](Patching-Thresholds-Example)
