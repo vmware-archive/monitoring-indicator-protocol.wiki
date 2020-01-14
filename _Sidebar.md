@@ -1,5 +1,7 @@
 [Home](Home)
 
+[Indicator Protocol Architecture Overview](Indicator-Protocol-Architecture-Overview)
+
 ### Developer Guide
 - [Getting Started](Getting-Started)
 - [Determine what to Measure](Measuring-Using-Google-SRE-Principles)
@@ -12,7 +14,6 @@
 - [Indicator Registry API](Indicator-Registry-API)
 
 ### Operator Guide
-- [Indicator Protocol Architecture Overview](Indicator-Protocol-Architecture-Overview)
 - [Running an Indicator Registry and Proxy](Running-an-Indicator-Registry-&-Proxy)
 - [Running Grafana, Prometheus and Status Controllers](Running-Grafana%2C-Prometheus-and-Status-Controllers)
 - [CF Auth Proxy](CF-Auth-Proxy)
