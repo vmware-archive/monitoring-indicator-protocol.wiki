@@ -6,7 +6,7 @@ The Monitoring Indicator Protocol is an **observability as code** project which 
 
 ## Indicator Format
 
-All of the packages in this repository consume a YAML formatted file. This file should live next the to code and describes how the product should be observed. Before breaking down each field, let's look at a simple example:
+All of the packages in this repository consume a YAML formatted file. This file should live next to the code and describes how the product should be observed. Before breaking down each field, let's look at a simple example:
 
 ```yaml
 ---
