@@ -37,4 +37,6 @@ spec:
       description: Requests per second, per instance. This service starts to degrade in performance around 2000 requests/second.
 ```
 
+This simple YAML document represents the overall observability, indicator thresholds, and documentation of a product. With this document committed alongside code in a repository, a development team can track, easily define, and manage their observability giving greater ownership to the product team. 
+
 More details about the indicator format can be found in the [reference documentation](Indicator-Document-Reference).
